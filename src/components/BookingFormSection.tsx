@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Send, Calendar, Users, MapPin, Building, User, Target, Mail } from "lucide-react";
 import React, { useState } from "react";
+import { API_ENDPOINTS } from "../config";
 
 export default function BookingFormSection() {
   const [formData, setFormData] = useState({
@@ -23,8 +24,8 @@ export default function BookingFormSection() {
     const { orgName, contactPerson, email, city, audienceSize, date, objective } = formData;
     
     try {
-      // Send to MySQL backend
-      await fetch('http://localhost:5000/api/bookings', {
+      // Send to backend (Configured in src/config.ts)
+      await fetch(API_ENDPOINTS.bookings, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, source: 'form' })

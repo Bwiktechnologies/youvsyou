@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, Send, User, Calendar, Users, Mail, MessageSquare } from "lucide-react";
+import { API_ENDPOINTS } from "../config";
 
 export default function PopupForm() {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,8 +29,8 @@ export default function PopupForm() {
     const { name, age, member, email, message } = formData;
     
     try {
-      // Send to MySQL backend
-      await fetch('http://localhost:5000/api/bookings', {
+      // Send to backend (Configured in src/config.ts)
+      await fetch(API_ENDPOINTS.bookings, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, source: 'popup' })
